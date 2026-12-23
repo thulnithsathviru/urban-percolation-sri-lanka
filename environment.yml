@@ -1,0 +1,15 @@
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy>=1.11
+  - pandas>=2.1
+  - geopandas>=1.0
+  - pyogrio>=0.7
+  - shapely>=2.0
+  - pyarrow
+  - numba
+  - matplotlib
+  - pyyaml
+  - contourpy

@@ -1,0 +1,60 @@
+# =====================================================================
+#  Sub-regional scale: the largest sub-clusters of the regional runs.
+#  Read by scripts/00_extract_clusters.py
+#
+#  Scales:  national run (all Sri Lanka)  ->  regional runs (25 largest national network-distance
+#  clusters, configs/regions.yaml)  ->  sub-regional runs (this file).
+#  A sub-region = one network-distance (N) sub-cluster of a regional run, taken just before that
+#  region's critical distance d_c(N) (layer N_before_dc, rank 0 = largest).
+# =====================================================================
+
+national_run: "results/national_c2020"   # not used: every sub-region has its own source_run
+networks: [N]              # network-distance clusters only
+labels_column: before_dc   # sub-clusters just BEFORE the region's critical distance d_c(N)
+
+# --- national source data (full attributes are copied for each sub-region) ---
+gba_points: "data/Building Data/GlobalBuildingAtlas buildings/GBA_SriLanka_points.gpkg"
+gba_footprints: "data/Building Data/GlobalBuildingAtlas buildings/GBA_SriLanka_buildings.gpkg"
+roads: "data/Road Data/OSM Roads 2020/osm_roads_srilanka_210101.gpkg"
+roads_layer: roads
+
+# --- outputs ---
+data_out: "data/Sub-regional Cluster Data"   # -> N_based_clusters/N_<folder>/
+results_out: "results/Sub-regional runs"     # -> N_<folder>/
+
+road_buffer_m: 1000        # roads kept up to 1 km outside the outline
+chunk_size: 250000
+
+# --- the sub-regions (place names approximate, from the cluster centres) ---
+# source_run = the regional run the sub-region comes from; rank in its N_before_dc layer
+clusters:
+  - id: S1
+    rank: 0
+    name: "Colombo Sub-region"
+    folder: S1_Colombo
+    region: "Western Region (N_C1), largest sub-cluster before d_c(N) = 146 m"
+    source_run: "results/Regional runs/N_C1_Western_Colombo"
+  - id: S2
+    rank: 1
+    name: "Gampaha Sub-region"
+    folder: S2_Gampaha
+    region: "Western Region (N_C1), 2nd largest sub-cluster before d_c(N) = 146 m"
+    source_run: "results/Regional runs/N_C1_Western_Colombo"
+  - id: S3
+    rank: 0
+    name: "Galle Sub-region"
+    folder: S3_Galle
+    region: "Southern Region (N_C2), largest sub-cluster before d_c(N) = 221 m"
+    source_run: "results/Regional runs/N_C2_Southern"
+  - id: S4
+    rank: 1
+    name: "Matara Sub-region"
+    folder: S4_Matara
+    region: "Southern Region (N_C2), 2nd largest sub-cluster before d_c(N) = 221 m"
+    source_run: "results/Regional runs/N_C2_Southern"
+  - id: S5
+    rank: 0
+    name: "Kandy Sub-region"
+    folder: S5_Kandy
+    region: "Central Region (N_C3), largest sub-cluster before d_c(N) = 126 m"
+    source_run: "results/Regional runs/N_C3_Central_Kandy"

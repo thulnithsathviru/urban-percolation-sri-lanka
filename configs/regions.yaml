@@ -1,0 +1,155 @@
+# =====================================================================
+#  Which national clusters to study in depth, and where their data goes.
+#  Read by scripts/00_extract_clusters.py
+# =====================================================================
+
+# --- where the clusters come from (national run) ---
+national_run: "results/national_c2020"
+networks: [N, E]           # N = network-distance clusters (main, d_c(N) = 255 m)
+                           # E = straight-line clusters (kept for comparison, d_c(E) = 151 m)
+labels_column: before_dc   # clusters just BEFORE the principal national jump of that network
+
+# --- national source data (full attributes are copied for each cluster) ---
+gba_points: "data/Building Data/GlobalBuildingAtlas buildings/GBA_SriLanka_points.gpkg"
+gba_footprints: "data/Building Data/GlobalBuildingAtlas buildings/GBA_SriLanka_buildings.gpkg"
+roads: "data/Road Data/OSM Roads 2020/osm_roads_srilanka_210101.gpkg"
+roads_layer: roads
+
+# --- outputs ---
+data_out: "data/Cluster Data"            # -> <N>_based_clusters/<N>_<folder>/
+results_out: "results/Regional runs"      # -> <N>_<folder>/
+
+# --- extraction rules ---
+road_buffer_m: 1000        # roads are kept up to this distance outside the cluster outline, so road paths
+                           # that leave the outline briefly are not cut off
+chunk_size: 250000         # features read per batch
+
+# --- the clusters (rank 0 = largest cluster of that network's before_dc layer) ---
+# File and folder names get the network in front: N_C1_..., E_C1_...
+# "networks:" on a cluster limits it to those networks (default: all networks above)
+clusters:
+  - id: C1
+    rank: 0
+    name: "Western Region"
+    folder: C1_Western_Colombo
+  - id: C2
+    rank: 1
+    name: "Southern Region"
+    folder: C2_Southern
+  - id: C3
+    rank: 2
+    name: "Central Region"
+    folder: C3_Central_Kandy
+    networks: [N]            # network-distance only: in the straight-line (E) run the Kandy area had
+                             # already joined the western cluster, so E rank 2 is a different place
+  # --- national N ranks 4-25 (names = nearest town to the centre, approximate) ---
+  - id: C4
+    rank: 3
+    name: "Jaffna Region"
+    folder: C4_Jaffna
+    networks: [N]
+  - id: C5
+    rank: 4
+    name: "Eravur - Chenkalady Region"
+    folder: C5_Eravur
+    networks: [N]
+  - id: C6
+    rank: 5
+    name: "Kalmunai Region"
+    folder: C6_Kalmunai
+    networks: [N]
+  - id: C7
+    rank: 6
+    name: "Polonnaruwa - Hingurakgoda Region"
+    folder: C7_Polonnaruwa
+    networks: [N]
+  - id: C8
+    rank: 7
+    name: "Dambulla - Galewela Region"
+    folder: C8_Dambulla
+    networks: [N]
+  - id: C9
+    rank: 8
+    name: "Anuradhapura Region"
+    folder: C9_Anuradhapura
+    networks: [N]
+  - id: C10
+    rank: 9
+    name: "Welimada Region"
+    folder: C10_Welimada
+    networks: [N]
+  - id: C11
+    rank: 10
+    name: "Morawaka - Deniyaya Region"
+    folder: C11_Morawaka
+    networks: [N]
+  - id: C12
+    rank: 11
+    name: "Batticaloa - Kattankudy Region"
+    folder: C12_Batticaloa
+    networks: [N]
+  - id: C13
+    rank: 12
+    name: "Akkaraipattu Region"
+    folder: C13_Akkaraipattu
+    networks: [N]
+  - id: C14
+    rank: 13
+    name: "Badulla Region"
+    folder: C14_Badulla
+    networks: [N]
+  - id: C15
+    rank: 14
+    name: "Point Pedro - Valvettithurai Region"
+    folder: C15_Point_Pedro
+    networks: [N]
+  - id: C16
+    rank: 15
+    name: "Bandarawela Region"
+    folder: C16_Bandarawela
+    networks: [N]
+  - id: C17
+    rank: 16
+    name: "Bibile Region"
+    folder: C17_Bibile
+    networks: [N]
+  - id: C18
+    rank: 17
+    name: "Trincomalee Region"
+    folder: C18_Trincomalee
+    networks: [N]
+  - id: C19
+    rank: 18
+    name: "Puttalam Region"
+    folder: C19_Puttalam
+    networks: [N]
+  - id: C20
+    rank: 19
+    name: "Vavuniya Region"
+    folder: C20_Vavuniya
+    networks: [N]
+  - id: C21
+    rank: 20
+    name: "Valaichchenai Region"
+    folder: C21_Valaichchenai
+    networks: [N]
+  - id: C22
+    rank: 21
+    name: "Kilinochchi Region"
+    folder: C22_Kilinochchi
+    networks: [N]
+  - id: C23
+    rank: 22
+    name: "Sammanthurai Region"
+    folder: C23_Sammanthurai
+    networks: [N]
+  - id: C24
+    rank: 23
+    name: "Ambalantota Region"
+    folder: C24_Ambalantota
+    networks: [N]
+  - id: C25
+    rank: 24
+    name: "Chavakachcheri Region"
+    folder: C25_Chavakachcheri
+    networks: [N]

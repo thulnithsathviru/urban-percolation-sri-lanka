@@ -1,0 +1,39 @@
+# =====================================================================
+#  Intersection-based clustering (iCN-style), national run: settings
+#  Same method as the building runs, but the points are ROAD INTERSECTIONS (iCN model,
+#  Jayasinghe et al. 2021, Soc. Sci. 10(12):448). No fractal step: d_c = the largest single jump of S(d).
+#  Every script reads this file. Paths: forward slashes, relative to the repository root.
+# =====================================================================
+
+run_name: national_intersections_2021     # results -> <output_dir>/<run_name>
+
+paths:
+  # road graph already built by the national building run (step 02): same OSM 2021 roads, same rules
+  road_graph: "results/national_c2020/_working files/02_roads"
+  roads: "data/Road Data/OSM Roads 2020/osm_roads_srilanka_210101.gpkg"   # for reference
+  buildings: "data/Intersection Data/road_intersections_2021.gpkg"        # = the points (written by i01)
+  intersections_out: "data/Intersection Data"
+  output_dir: "results/Intersection runs"
+
+crs_epsg: 5235                    # SLD99 / Sri Lanka Grid 1999, metres
+
+intersections:
+  road_version: all               # all = every road and path except expressways (as the building N run)
+  min_degree: 3                   # RULE: a road node where 3 or more road pieces meet is an intersection
+                                  #   (dead ends = 1, plain bends / way joins = 2 are not)
+
+sweep:
+  d_max_m: 5000                   # largest connection distance studied (intersections are sparser than buildings)
+  d_step_m: 1
+  jump_window_m: 10               # only for the information column rise_in_window
+  n_top_jumps: 10
+  label_distances_m: [100, 200, 300, 400, 425, 500, 750, 1000, 1500, 2000]   # 425 m = the paper's boundary distance
+  min_cluster_points: 10          # RULE: clusters with fewer intersections are not drawn / listed
+
+outlines:                         # display only
+  radius_m: null                  # null = d/2 around every intersection, merged per cluster
+  cell_m: 10
+  max_cells: 40000000
+
+euclidean:
+  tile_size_m: 25000

@@ -1,0 +1,57 @@
+# =====================================================================
+#  National percolation run (all of Sri Lanka, circa 2020): settings
+#  Every script reads this file. Change values here, not in the code.
+#  Paths: forward slashes; relative paths start at the repository root.
+# =====================================================================
+
+run_name: national_c2020       # results go to <output_dir>/<run_name>
+
+paths:
+  # --- inputs ---
+  buildings: "data/Building Data/GlobalBuildingAtlas buildings/GBA_SriLanka_points.gpkg"
+  buildings_layer: null           # null = first layer in the file
+  roads: "data/Road Data/OSM Roads 2020/osm_roads_srilanka_210101.gpkg"
+  roads_layer: roads
+  # --- outputs: one folder per run, with Clusters / Figures / Tables / _working files ---
+  output_dir: "results"
+
+crs_epsg: 5235                    # SLD99 / Sri Lanka Grid 1999, metres
+
+# ---------------------------------------------------------------------
+buildings:
+  min_area_m2: 20                 # RULE: footprints smaller than this are dropped
+  min_height_m: 2.5               # RULE: heights below this (or missing) count as one storey
+  storey_height_m: 3.0            # RULE: storeys = round(height / 3 m), at least 1
+  dedupe_tolerance_m: 0.1         # RULE: centroids closer than this are one building
+
+# ---------------------------------------------------------------------
+sweep:                            # the percolation sweep, shared by E and N runs
+  d_max_m: 3000                   # largest connection distance studied
+  d_step_m: 1                     # resolution of the S(d) curve
+  jump_window_m: 10               # d_c = largest single jump of S(d); the window only feeds an info column
+  n_top_jumps: 5                  # also report the next-largest jumps
+  label_distances_m: [25, 50, 100, 150, 200, 300, 500]   # cluster counts reported at these d
+  min_cluster_buildings: 100      # RULE: clusters smaller than this are not drawn / listed
+
+outlines:                         # how cluster polygons are drawn (display only - does not change clusters)
+  radius_m: null                  # null = half the connection distance (d/2): every building gets a circle
+                                  #   of this radius and a cluster's circles are merged. At d/2 the circles
+                                  #   of two linked buildings always touch, so each cluster is one shape.
+  cell_m: 10                      # grid size used to trace the outline (smaller = smoother, slower)
+  max_cells: 40000000             # grid is made coarser for very large clusters to stay within memory
+
+euclidean:
+  tile_size_m: 25000              # Delaunay is built tile by tile (buffer = d_max) to save memory
+
+# ---------------------------------------------------------------------
+roads:
+  exclude_fclass: [motorway, motorway_link]                    # RULE: no building frontage on expressways
+  walking_only_fclass: [footway, path, steps, cycleway, bridleway, pedestrian]
+  versions: [all]                 # all = every road and path (incl. footpaths). ("vehicle" also possible)
+  min_component_length_m: 500     # RULE: road pieces not joined to the network, shorter than this in total, are dropped
+  coord_round_m: 0.01             # RULE: roads join only where OSM lines share a vertex (within 1 cm)
+
+snap:
+  max_access_m: 2000              # RULE: buildings further than this from any road never join a road cluster
+  far_flag_m: 200                 # report the share of buildings further than this from a road
+  chunk_size: 500000              # buildings snapped per batch (lower it if memory runs out)

@@ -1,0 +1,16 @@
+# Demo of step 00: cut the largest cluster out of the demo run.
+national_run: "demo/results/demo"
+networks: [N]
+labels_column: before_dc
+gba_points: "demo/data/buildings.gpkg"
+gba_footprints: "demo/data/footprints.gpkg"
+roads: "demo/data/roads.gpkg"
+roads_layer: roads
+data_out: "demo/data/clusters"
+results_out: "demo/results/clusters"
+road_buffer_m: 300
+clusters:
+  - id: C1
+    rank: 0
+    name: "Largest demo cluster"
+    folder: C1

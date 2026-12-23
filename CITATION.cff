@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+title: "Why Cities Connect When They Do: building-level percolation of Sri Lanka"
+type: software
+authors:
+  - family-names: Sathviru
+    given-names: "H. R. T."
+    orcid: "https://orcid.org/0009-0008-9765-3142"
+    affiliation: "Department of Town & Country Planning, University of Moratuwa"
+repository-code: "https://github.com/thulnithsathviru/urban-percolation-sri-lanka"
+date-released: 2026-12-24
+keywords:
+  - percolation
+  - settlement boundaries
+  - urban planning
+  - GIS
+  - Sri Lanka

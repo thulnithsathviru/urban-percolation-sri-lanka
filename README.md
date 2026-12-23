@@ -80,6 +80,10 @@ For another region, copy one of the two example configs and change the paths and
 - Results depend on how completely buildings and roads are mapped.
 - d_c depends on the study area, so it is calculated separately at each scale.
 
+## How to cite
+
+Use the **Cite this repository** button on GitHub, or the details in [CITATION.cff](CITATION.cff).
+
 ## References
 
 - Jayasinghe, A., Kalpana, L. D. C. H. N., Abenayake, C. C., & Mahanama, P. K. S. (2021). Urban Boundary Demarcation: An iCN Model Approach. *Social Sciences*, 10(12), 448. https://doi.org/10.3390/socsci10120448

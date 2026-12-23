@@ -1,5 +1,7 @@
 # Why Cities Connect When They Do
 
+[![Check](https://github.com/thulnithsathviru/urban-percolation-sri-lanka/actions/workflows/check.yml/badge.svg)](https://github.com/thulnithsathviru/urban-percolation-sri-lanka/actions/workflows/check.yml)
+
 **Building-level percolation of Sri Lanka, on straight-line and road-network distance**
 
 By Thulnith Sathviru, BSc (Hons) Urban Informatics and Planning, University of Moratuwa. Final-year Individually Supervised Research Project (PL 4702), 2026.

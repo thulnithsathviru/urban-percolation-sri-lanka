@@ -1,0 +1,28 @@
+name: Check
+
+# Runs the whole pipeline on the made-up demo town, including the brute-force comparison.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy pandas geopandas pyogrio shapely pyarrow numba matplotlib pyyaml contourpy
+      - name: Run the demo
+        run: |
+          set -o pipefail
+          python run_pipeline.py --demo 2>&1 | tee demo.log
+      - name: Fast methods must match brute force
+        run: grep -q "ALL CHECKS PASSED" demo.log
